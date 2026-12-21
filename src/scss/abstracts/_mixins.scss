@@ -1,0 +1,50 @@
+@use 'sass:color';
+@use 'tokens' as t;
+
+// Mobile First с @content
+@mixin from($width) {
+    @media (min-width: $width) {
+        @content;
+    }
+}
+
+// Desktop First с @content
+@mixin to($width) {
+    @media (max-width: $width) {
+        @content;
+    }
+}
+
+// Сеточный контейнер
+@mixin container($max: 1280px) {
+    width: 100%;
+    max-width: $max;
+    margin-inline: auto;
+    padding-inline: t.$space-md;
+}
+
+// Сетка
+@mixin grid($cols: 1, $gap: t.$space-md) {
+    display: grid;
+    gap: $gap;
+    grid-template-columns: repeat($cols, minmax(0, 1fr));
+}
+
+// Карточка
+@mixin panel($padding: t.$space-md, $bg: t.$color-surface) {
+    background: $bg;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: t.$radius-md;
+    padding: $padding;
+}
+
+// Состояние: цветная граница + осветление
+@mixin state-border($color) {
+    border-left: 4px solid $color;
+    background: color.adjust(t.$color-surface, $lightness: 4%);
+}
+
+// Размер
+@mixin size($padding: t.$space-md) {
+    padding: $padding;
+}
