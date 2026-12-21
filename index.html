@@ -3,70 +3,88 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Наземная станция БПЛА · Оператор · Вариант 12</title>
+    <title>Интерфейс оператора производственной линии · Вариант 12</title>
 </head>
 <body>
     <div class="container">
         <main class="grid">
-            <!-- Станция -->
-            <section class="station grid__item grid__item--wide">
-                <header class="station__header">
-                    <h1 class="station__title">Наземная станция БПЛА · Борт 07</h1>
-                    <span class="station__meta">Сеанс: 14:32 UTC</span>
-                    <span class="status status--flight">В полёте</span>
+            <!-- Шапка линии -->
+            <section class="line grid__item grid__item--wide">
+                <header class="line__header">
+                    <h1 class="line__title">Производственная линия № 3</h1>
+                    <span class="line__meta">Смена: 2 · 14:32 UTC</span>
+                    <span class="status status--flight">Работает</span>
                 </header>
             </section>
 
-            <!-- Карта -->
-            <section class="map grid__item">
-                <h2 class="panel__title">Карта района</h2>
-                <div class="map__canvas">
-                    <span class="map__marker map__marker--origin"></span>
-                    <span class="map__marker map__marker--target"></span>
-                </div>
-                <div class="map__legend">
-                    <span>● База</span>
-                    <span>● Цель</span>
-                </div>
+            <!-- Этапы -->
+            <section class="stage grid__item">
+                <h2 class="stage__title">Этап 1 · Подготовка</h2>
+                <p class="stage__value">Выполнен</p>
+                <p class="stage__hint">Длительность: 12 мин</p>
+                <span class="status status--ready">Норма</span>
             </section>
 
-            <!-- Телеметрия -->
-            <section class="telemetry grid__item">
-                <h2 class="telemetry__title">Телеметрия</h2>
-                <div class="telemetry__list">
-                    <div class="telemetry__row">
-                        <span class="telemetry__label">Высота</span>
-                        <span class="telemetry__value">120 м</span>
-                    </div>
-                    <div class="telemetry__row">
-                        <span class="telemetry__label">Скорость</span>
-                        <span class="telemetry__value">18 м/с</span>
-                    </div>
-                    <div class="telemetry__row">
-                        <span class="telemetry__label">Батарея</span>
-                        <span class="telemetry__value telemetry__value--alarm">12 %</span>
-                    </div>
-                </div>
+            <section class="stage stage--compact grid__item">
+                <h2 class="stage__title">Этап 2 · Сборка</h2>
+                <p class="stage__value">В процессе</p>
+                <p class="stage__hint">Задержка: 3 мин</p>
+                <span class="status status--warning">Предупреждение</span>
             </section>
 
-            <!-- Команды -->
-            <section class="command grid__item">
-                <h2 class="command__title">Команды</h2>
-                <div class="command__buttons">
-                    <button class="command__btn command__btn--primary" type="button">Взлёт</button>
-                    <button class="command__btn" type="button">Зависание</button>
-                    <button class="command__btn command__btn--danger" type="button">Возврат</button>
-                </div>
+            <section class="stage stage--wide grid__item">
+                <h2 class="stage__title">Этап 3 · Контроль</h2>
+                <p class="stage__value">Остановлен</p>
+                <p class="stage__hint">Причина: превышение брака</p>
+                <span class="status status--critical">Критично</span>
             </section>
 
-            <!-- Панель статусов: все 7 состояний -->
+            <!-- Датчики -->
+            <section class="sensor grid__item">
+                <p class="sensor__name">Температура</p>
+                <p class="sensor__reading">84 <span class="sensor__unit">°C</span></p>
+                <span class="status status--ready">Норма</span>
+            </section>
+
+            <section class="sensor sensor--compact grid__item">
+                <p class="sensor__name">Давление</p>
+                <p class="sensor__reading">6.2 <span class="sensor__unit">бар</span></p>
+                <span class="status status--warning">Предупреждение</span>
+            </section>
+
+            <section class="sensor sensor--wide grid__item">
+                <p class="sensor__name">Вибрация</p>
+                <p class="sensor__reading">12.8 <span class="sensor__unit">мм/с</span></p>
+                <span class="status status--critical">Критично</span>
+            </section>
+
+            <!-- Брак -->
+            <section class="defect grid__item">
+                <h2 class="defect__title">Брак за смену</h2>
+                <p class="defect__count">2 шт.</p>
+                <span class="status status--standby">Ожидание</span>
+            </section>
+
+            <section class="defect defect--compact grid__item">
+                <h2 class="defect__title">Брак за час</h2>
+                <p class="defect__count">1 шт.</p>
+                <span class="status status--warning">Предупреждение</span>
+            </section>
+
+            <section class="defect defect--wide grid__item">
+                <h2 class="defect__title">Критический брак</h2>
+                <p class="defect__count">5 шт.</p>
+                <span class="status status--critical">Критично</span>
+            </section>
+
+            <!-- Панель всех статусов (7 состояний) -->
             <section class="panel grid__item grid__item--wide">
-                <h2 class="panel__title">Состояния борта</h2>
+                <h2 class="panel__title">Состояния линии</h2>
                 <div class="panel__body">
                     <span class="status status--offline">Нет связи</span>
                     <span class="status status--standby">Ожидание</span>
                     <span class="status status--ready">Готов</span>
-                    <span class="status status--flight">В полёте</span>
+                    <span class="status status--flight">В работе</span>
                     <span class="status status--warning">Предупреждение</span>
                     <span class="status status--critical">Критично</span>
                     <span class="status status--return">Возврат</span>
