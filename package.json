@@ -1,0 +1,24 @@
+
+## `package.json`
+
+```json
+{
+  "name": "lab7-adv-variant12",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint:styles": "stylelint \"src/**/*.scss\"",
+    "format": "prettier --write \"src/**/*.{scss,js,html}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.2.0",
+    "sass": "^1.77.0",
+    "stylelint": "^16.2.0",
+    "stylelint-config-standard-scss": "^13.1.0",
+    "vite": "^5.2.0"
+  }
+}
