@@ -1,0 +1,25 @@
+@use 'sass:map';
+@use '../abstracts/tokens' as t;
+@use '../abstracts/functions' as f;
+
+// Генерация классов статусов через @each по карте (7 состояний)
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: t.$space-xs;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: t.$font-size-sm;
+    border: 1px solid transparent;
+
+    @each $name, $data in t.$statuses {
+        $color: map.get($data, color);
+
+        &--#{$name} {
+            border-color: $color;
+            background: rgba($color, 0.14);
+            color: f.contrast-text(t.$color-surface);
+            border-left: 4px solid $color;
+        }
+    }
+}
