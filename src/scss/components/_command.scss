@@ -1,0 +1,53 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+
+.command {
+    @include m.panel;
+
+    &__title {
+        font-size: t.$font-size-sm;
+        color: t.$color-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    &__buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: t.$space-sm;
+    }
+
+    &__btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: t.$space-xs t.$space-md;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: t.$radius-sm;
+        background: t.$color-surface-alt;
+        color: t.$color-text;
+        cursor: pointer;
+
+        &:hover {
+            border-color: t.$color-primary;
+        }
+    }
+
+    &__btn--primary {
+        background: t.$color-primary;
+        border-color: t.$color-primary;
+    }
+
+    &__btn--danger {
+        background: t.$color-danger;
+        border-color: t.$color-danger;
+    }
+
+    &--compact {
+        @include m.size(t.$space-sm);
+    }
+
+    &--wide {
+        @include m.size(t.$space-lg);
+    }
+}
