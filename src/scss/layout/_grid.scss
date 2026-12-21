@@ -1,0 +1,22 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+
+.grid {
+    @include m.grid(1, t.$space-md);
+
+    @include m.from(t.$bp-md) {
+        @include m.grid(2, t.$space-md);
+    }
+
+    @include m.from(t.$bp-lg) {
+        @include m.grid(3, t.$space-md);
+    }
+
+    &__item {
+        min-width: 0;
+    }
+
+    &__item--wide {
+        grid-column: 1 / -1;
+    }
+}
