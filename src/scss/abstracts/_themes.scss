@@ -1,0 +1,25 @@
+@use 'tokens' as t;
+
+// Карта светлой темы
+$theme-light: (
+    'color-bg': #f5f7fa,
+    'color-surface': #ffffff,
+    'color-surface-alt': #eef2ff,
+    'color-text': #1f2937,
+    'color-muted': #6b7280,
+);
+
+@mixin apply-theme($theme) {
+    @each $name, $value in $theme {
+        --#{$name}: #{$value};
+    }
+}
+
+// Пример: применение темы к body
+@mixin theme-light-body {
+    body {
+        @include apply-theme($theme-light);
+        background: var(--color-bg);
+        color: var(--color-text);
+    }
+}
