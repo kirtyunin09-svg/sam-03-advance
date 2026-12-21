@@ -1,0 +1,46 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+
+.telemetry {
+    @include m.panel;
+
+    &__title {
+        font-size: t.$font-size-sm;
+        color: t.$color-muted;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: t.$space-sm;
+    }
+
+    &__list {
+        display: grid;
+        gap: t.$space-sm;
+    }
+
+    &__row {
+        display: flex;
+        justify-content: space-between;
+        gap: t.$space-sm;
+    }
+
+    &__label {
+        color: t.$color-muted;
+    }
+
+    &__value {
+        font-weight: 700;
+        color: t.$color-text;
+    }
+
+    &__value--alarm {
+        color: t.$color-danger;
+    }
+
+    &--compact {
+        @include m.size(t.$space-sm);
+    }
+
+    &--wide {
+        @include m.size(t.$space-lg);
+    }
+}
