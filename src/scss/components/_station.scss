@@ -1,0 +1,32 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/mixins' as m;
+
+.station {
+    @include m.panel;
+
+    &__header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: t.$space-sm;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: t.$space-md;
+    }
+
+    &__title {
+        font-size: 1.25rem;
+    }
+
+    &__meta {
+        font-size: t.$font-size-sm;
+        color: t.$color-muted;
+    }
+
+    &--compact {
+        @include m.size(t.$space-sm);
+    }
+
+    &--wide {
+        @include m.size(t.$space-lg);
+    }
+}
