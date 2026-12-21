@@ -1,0 +1,21 @@
+@use '../abstracts/tokens' as t;
+@use '../abstracts/functions' as f;
+
+h1 {
+    font-size: f.fluid(t.$font-size-lg, t.$font-size-xl);
+}
+
+h2 {
+    font-size: f.rem(20px);
+}
+
+h3 {
+    font-size: f.rem(18px);
+}
+
+code {
+    font-family: 'Consolas', monospace;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 6px;
+    border-radius: t.$radius-sm;
+}
