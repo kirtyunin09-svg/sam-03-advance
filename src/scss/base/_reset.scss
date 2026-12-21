@@ -1,0 +1,41 @@
+@use '../abstracts/tokens' as t;
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: t.$color-bg;
+    color: t.$color-text;
+    font-family: t.$font-family-main;
+    font-size: t.$font-size-base;
+    line-height: 1.5;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+    margin-top: 0;
+}
