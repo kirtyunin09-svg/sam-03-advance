@@ -1,0 +1,18 @@
+// ===== Точка входа: только директивы подключения =====
+@use 'abstracts/tokens';
+@use 'abstracts/themes';
+@use 'abstracts/functions';
+@use 'abstracts/mixins';
+
+@use 'base/reset';
+@use 'base/typography';
+
+@use 'layout/container';
+@use 'layout/grid';
+
+@use 'components/station';
+@use 'components/map';
+@use 'components/telemetry';
+@use 'components/command';
+@use 'components/status';
+@use 'components/panel';
