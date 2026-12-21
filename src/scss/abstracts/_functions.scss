@@ -1,0 +1,28 @@
+@use 'sass:math';
+@use 'sass:color';
+@use 'tokens' as t;
+
+// Контрастный цвет текста через @if
+@function contrast-text($bg) {
+    $luminance: color.channel($bg, 'lightness', $space: hsl);
+
+    @if $luminance > 55% {
+        @return #0f172a;
+    } @else {
+        @return #ffffff;
+    }
+}
+
+// Перевод px в rem
+@function rem($px, $base: t.$font-size-base) {
+    @return math.div($px, $base) * 1rem;
+}
+
+// Обёртка над clamp()
+@function fluid($min, $max, $min-vw: 320px, $max-vw: 1280px) {
+    @return clamp(
+        #{$min},
+        calc(#{$min} + (#{$max} - #{$min}) * ((100vw - #{$min-vw}) / (#{$max-vw} - #{$min-vw}))),
+        #{$max}
+    );
+}
