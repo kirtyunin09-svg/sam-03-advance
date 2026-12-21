@@ -1,0 +1,66 @@
+// ===== Реестр токенов с !default =====
+$color-bg: #0f172a !default;
+$color-surface: #1e293b !default;
+$color-surface-alt: #273449 !default;
+$color-primary: #1f6feb !default;
+$color-success: #2ea043 !default;
+$color-warning: #d97706 !default;
+$color-danger: #e5484d !default;
+$color-info: #38bdf8 !default;
+$color-text: #e6edf3 !default;
+$color-muted: #8b98a9 !default;
+
+$space-unit: 8px !default;
+$space-xs: $space-unit * 0.5 !default;
+$space-sm: $space-unit !default;
+$space-md: $space-unit * 2 !default;
+$space-lg: $space-unit * 3 !default;
+$space-xl: $space-unit * 4 !default;
+
+$radius-sm: 4px !default;
+$radius-md: 8px !default;
+$radius-lg: 12px !default;
+
+$font-family-main: 'Segoe UI', Tahoma, sans-serif !default;
+$font-size-base: 16px !default;
+$font-size-sm: 14px !default;
+$font-size-lg: 20px !default;
+$font-size-xl: 28px !default;
+
+// Брейкпоинты
+$bp-sm: 480px !default;
+$bp-md: 768px !default;
+$bp-lg: 1024px !default;
+$bp-xl: 1280px !default;
+
+// Карта статусов: 7 состояний
+$statuses: (
+    'offline': (
+        color: #6b7280,
+        label: 'Нет связи',
+    ),
+    'standby': (
+        color: #38bdf8,
+        label: 'Ожидание',
+    ),
+    'ready': (
+        color: #2ea043,
+        label: 'Готов',
+    ),
+    'flight': (
+        color: #1f6feb,
+        label: 'В полёте',
+    ),
+    'warning': (
+        color: #d97706,
+        label: 'Предупреждение',
+    ),
+    'critical': (
+        color: #e5484d,
+        label: 'Критично',
+    ),
+    'return': (
+        color: #a855f7,
+        label: 'Возврат',
+    ),
+) !default;
